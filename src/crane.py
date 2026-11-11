@@ -205,24 +205,45 @@ async def rotateRoundOffPivot(
     endMotor.hold()
 
 async def moveTo(
-        x: float, 
-        y: float, 
+        x: float,
+        y: float,
         end_angle: float,
-        yaw_speed: float, 
-        extendon_speed: float, 
-        end_speed: float, 
-        yaw_acceleration: float = 600.0, 
-        extendon_acceleration: float = 600.0, 
+        yaw_speed: float,
+        extendon_speed: float,
+        end_speed: float,
+        yaw_acceleration: float = 600.0,
+        extendon_acceleration: float = 600.0,
         end_acceleration: float = 1000.0,
         timewait: float = 100
     ):
 
+    start_yaw = brick.gyroAngle() * GYRO_SIGN
+
     yaw_target = math.degrees(math.atan2(y, x))
+
+    # Shortest angular path
+    yaw_difference = (yaw_target - start_yaw + 180) % 360 - 180
+    yaw_target = start_yaw + yaw_difference
+
     extendon_target = math.sqrt(x**2 + y**2)
+
     await asyncio.gather(
-        moveYawTo(yaw_target, speed=yaw_speed, acceleration=yaw_acceleration, timewait = timewait),
-        moveExtendonTo(extendon_target, speed=extendon_speed, acceleration=extendon_acceleration),
-        moveEndToRaw(int(end_angle - yaw_target), speed=end_speed, acceleration=end_acceleration)
+        moveYawTo(
+            yaw_target,
+            speed=yaw_speed,
+            acceleration=yaw_acceleration,
+            timewait=timewait
+        ),
+        moveExtendonTo(
+            extendon_target,
+            speed=extendon_speed,
+            acceleration=extendon_acceleration
+        ),
+        moveEndToRaw(
+            int(end_angle - yaw_target),
+            speed=end_speed,
+            acceleration=end_acceleration
+        )
     )
 
 async def moveToSynced( # computes the speeds so all three effectors arrive at the same time
