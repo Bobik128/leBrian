@@ -13,6 +13,7 @@ default_end_motor_speed_off_pivot: float = 100
 
 brick_orientations: dict[int, ColorSensorEV3.Color] = {
     1: (ColorSensorEV3.Color.YELLOW, ColorSensorEV3.Color.GREEN),
-    2: (ColorSensorEV3.Color.RED, ColorSensorEV3.Color.GREEN),
-    3: (ColorSensorEV3.Color.BLUE, ColorSensorEV3.Color.RED)
+    2: (ColorSensorEV3.Color.GREEN, ColorSensorEV3.Color.RED),
+    3: (ColorSensorEV3.Color.RED, ColorSensorEV3.Color.BLUE),
+    4: (ColorSensorEV3.Color.BLUE, ColorSensorEV3.Color.GREEN)
 }

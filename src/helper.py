@@ -10,8 +10,8 @@ import sys
 import crane
 import config
 
-async def checkColor(extendon_placeholder_pos: float = 0.33, index: int = 1):
-    await crane.moveExtendonTo(0.395, speed=0.25, acceleration=50)
+async def checkColor(extendon_placeholder_pos: float = 0.395, index: int = 1):
+    await crane.moveExtendonTo(extendon_placeholder_pos, speed=0.25, acceleration=50)
     
     base_yaw = brick.gyroAngle()*crane.GYRO_SIGN
 
@@ -32,8 +32,16 @@ async def checkColor(extendon_placeholder_pos: float = 0.33, index: int = 1):
 
     if config.brick_orientations[index][0] == ColorSensorEV3.Color.RED:
         clr1 += measurements.count(ColorSensorEV3.Color.BROWN)
+        clr1 = clr1*1.5
     
     if config.brick_orientations[index][1] == ColorSensorEV3.Color.RED:
+        clr2 += measurements.count(ColorSensorEV3.Color.BROWN)
+        clr2 = clr2*1.5
+
+    if config.brick_orientations[index][0] == ColorSensorEV3.Color.YELLOW:
+        clr1 += measurements.count(ColorSensorEV3.Color.BROWN)
+    
+    if config.brick_orientations[index][1] == ColorSensorEV3.Color.YELLOW:
         clr2 += measurements.count(ColorSensorEV3.Color.BROWN)
 
     await asyncio.sleep(0.5)
@@ -59,14 +67,15 @@ async def checkColor(extendon_placeholder_pos: float = 0.33, index: int = 1):
         await crane.moveYawTo(base_yaw + 5, 30)
         await crane.moveExtendonTo(0.65, speed=0.25, acceleration=50)
         await crane.moveEndToRelative(230, 150)
+        await crane.moveYawTo(base_yaw - 5, 38)
         await asyncio.gather(
-            crane.moveYawTo(base_yaw - 23, 23),
-            crane.moveEndToRelative(210, 150),
-            crane.moveExtendonTo(0.55, speed=0.15, acceleration=50)
+            crane.moveYawTo(base_yaw - 23, 38),
+            crane.moveEndToRelative(190, 70),
+            crane.moveExtendonTo(0.55, speed=0.10, acceleration=50)
         )
         await asyncio.gather(
-            crane.moveYawTo(base_yaw - 26, 23),
-            crane.moveEndToRelative(180, 50),
+            crane.moveYawTo(base_yaw - 29, 23),
+            crane.moveEndToRelative(190, 50),
             crane.moveExtendonTo(0.5, speed=0.13, acceleration=50)
         )
         # await crane.moveExtendonTo(0.55, speed=0.25, acceleration=50)
@@ -76,17 +85,18 @@ async def checkColor(extendon_placeholder_pos: float = 0.33, index: int = 1):
         await asyncio.gather(
             crane.moveEndToRelative(129, 60),
             crane.moveExtendonTo(0.48, speed=0.11, acceleration=50),
-            crane.moveYawTo(base_yaw - 39, speed=30)
+            crane.moveYawTo(base_yaw - 45, speed=30)
         )
+        await crane.moveEndToRelative(100, 80)
         await crane.moveExtendonTo(0.7, speed=0.25, acceleration=50)
         await asyncio.gather(
             crane.moveEndToRelative(196, 90),
-            crane.moveYawTo(base_yaw - 32, speed=20) # useless
+            crane.moveYawTo(base_yaw - 40, speed=20) # useless
         )
         await asyncio.gather(
-            crane.moveEndToRelative(208, 60),
-            crane.moveExtendonTo(0.5, speed=0.14, acceleration=50),
-            crane.moveYawTo(base_yaw - 30, speed=32)
+            crane.moveEndToRelative(196, 80),
+            crane.moveExtendonTo(0.55, speed=0.16, acceleration=50),
+            crane.moveYawTo(base_yaw - 35, speed=32)
         )
         
 # async def checkColor(extendon_placeholder_pos: float = 0.33, index: int = 1):
