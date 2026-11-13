@@ -2307,6 +2307,13 @@
       "label": "Move to",
       "color": null,
       "scale": 1
+    },
+    {
+      "id": "302f1bbcc7e68c6ca3f21435",
+      "source": "src/program_actions.py",
+      "label": "Yaw + end",
+      "color": null,
+      "scale": 1
     }
   ],
   "templateVersion": 2

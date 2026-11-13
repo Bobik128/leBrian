@@ -90,7 +90,8 @@ async def program():
 
     await crane.moveTo(-0.063407, 0.389781, 265, yaw_speed=30, extendon_speed=0.28, end_speed=120, yaw_acceleration=config.default_yaw_acceleration, extendon_acceleration=config.default_extension_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:8b0a90280444faca8dee4f98
     await helper.checkColor(0.395, 4)  # @crane:a684fe7e21cfe92710a3a2e7
-    await crane.moveTo(-0.302661, 0.383078, 280, yaw_speed=36, extendon_speed=0.12, end_speed=70, yaw_acceleration=config.default_yaw_acceleration, extendon_acceleration=config.default_extension_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:898feb4c8af18c9607477529
-    await crane.moveYawAndEnd(-209.175768, 355, yaw_speed=27, end_speed=90, yaw_acceleration=config.default_yaw_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:05a4da7d58404728adbad2c8
-    await crane.moveExtendonTo(0.420302, speed=config.default_extension_speed, acceleration=config.default_extension_acceleration)  # @crane:491efa02824351f319ac2082
-    await crane.moveYawTo(-201.757944, speed=25, acceleration=config.default_yaw_acceleration)  # @crane:16154c70e80e197d74ec621f
+    await crane.moveTo(-0.264842, 0.356422, 280, yaw_speed=36, extendon_speed=0.12, end_speed=70, yaw_acceleration=config.default_yaw_acceleration, extendon_acceleration=config.default_extension_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:898feb4c8af18c9607477529
+    await crane.moveYawAndEnd(-209.689829, 355, yaw_speed=27, end_speed=90, yaw_acceleration=config.default_yaw_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:05a4da7d58404728adbad2c8
+    await crane.moveExtendonTo(0.435409, speed=config.default_extension_speed, acceleration=config.default_extension_acceleration)  # @crane:491efa02824351f319ac2082
+
+    await crane.moveYawAndEnd(-198.797466, 350, yaw_speed=25, end_speed=80, yaw_acceleration=config.default_yaw_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:302f1bbcc7e68c6ca3f21435
