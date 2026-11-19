@@ -44,8 +44,8 @@ async def program():
     await helper.checkColor(0.395, 1)  # @crane:5ca26dc8d283a98a66eef772
     await crane.moveTo(-0.116069, -0.400961, 71.876535, yaw_speed=22, extendon_speed=0.15, end_speed=60, yaw_acceleration=config.default_yaw_acceleration, extendon_acceleration=config.default_extension_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:ac1f99560a9b560271c45a1f
 
-    await crane.moveTo(-0.076869, -0.316245, 91.466668, yaw_speed=17, extendon_speed=0.1, end_speed=60, yaw_acceleration=config.default_yaw_acceleration, extendon_acceleration=config.default_extension_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:b8c28a7a200fd592c4ff9f7d
-    await crane.moveTo(-0.032048, -0.326401, 51.313311, yaw_speed=25, extendon_speed=0.1, end_speed=70, yaw_acceleration=config.default_yaw_acceleration, extendon_acceleration=config.default_extension_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:1d382e797c0ae044109d94b6
+    await crane.moveTo(-0.075358, -0.321346, 82, yaw_speed=17, extendon_speed=0.1, end_speed=60, yaw_acceleration=config.default_yaw_acceleration, extendon_acceleration=config.default_extension_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:b8c28a7a200fd592c4ff9f7d
+    await crane.moveTo(-0.009433, -0.33249, 60, yaw_speed=25, extendon_speed=0.1, end_speed=70, yaw_acceleration=config.default_yaw_acceleration, extendon_acceleration=config.default_extension_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:1d382e797c0ae044109d94b6
     await crane.moveTo(-0.092141, -0.359823, 90.701558, yaw_speed=25, extendon_speed=0.1, end_speed=70, yaw_acceleration=config.default_yaw_acceleration, extendon_acceleration=config.default_extension_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:6bfd4e95583c56cb9abff9f8
 
     await crane.moveExtendonTo(0.47747, speed=config.default_extension_speed, acceleration=config.default_extension_acceleration)  # @crane:09e23af4731364c5bd138efc
@@ -55,10 +55,11 @@ async def program():
     await crane.moveYawAndEnd(-68.47276, 20, yaw_speed=25, end_speed=120, yaw_acceleration=config.default_yaw_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:73c75efc3c0815b566d5e80b
     await crane.moveTo(-0.000444, -0.475913, 70, yaw_speed=25, extendon_speed=0.2, end_speed=120, yaw_acceleration=config.default_yaw_acceleration, extendon_acceleration=config.default_extension_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:4bae22eab120a52c0cad9cde
     await helper.checkColor(0.395, 2)  # @crane:a166c5c26d93ed6f1581582e
-    await crane.moveTo(-0.184564, -0.357382, 96, yaw_speed=25, extendon_speed=0.15, end_speed=80, yaw_acceleration=config.default_yaw_acceleration, extendon_acceleration=config.default_extension_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:39c1fdb790a64628e9cc66bf
-    await crane.moveExtendonTo(0.369436, speed=config.default_extension_speed, acceleration=config.default_extension_acceleration)  # @crane:0eb4dc959d35b966e17da4f5
+    await crane.moveTo(-0.184564, -0.357382, 90, yaw_speed=25, extendon_speed=0.15, end_speed=80, yaw_acceleration=config.default_yaw_acceleration, extendon_acceleration=config.default_extension_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:39c1fdb790a64628e9cc66bf
+    await crane.moveTo(-0.183825, -0.333647, 80, yaw_speed=config.default_yaw_speed, extendon_speed=config.default_extension_speed, end_speed=config.default_end_motor_speed, yaw_acceleration=config.default_yaw_acceleration, extendon_acceleration=config.default_extension_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:000b309f0366cbdfa405ee84
+    # await crane.moveExtendonTo(0.369436, speed=config.default_extension_speed, acceleration=config.default_extension_acceleration)  # @crane:0eb4dc959d35b966e17da4f5
     await crane.moveEndTo(60, speed=80, acceleration=config.default_end_acceleration)  # @crane:187278def4b0d7727f4bf0f2
-    await crane.moveTo(-0.126645, -0.332846, 94, yaw_speed=25, extendon_speed=0.15, end_speed=80, yaw_acceleration=config.default_yaw_acceleration, extendon_acceleration=config.default_extension_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:805412074688b2e7d49f3430
+    await crane.moveTo(-0.122165, -0.345626, 85, yaw_speed=25, extendon_speed=0.15, end_speed=80, yaw_acceleration=config.default_yaw_acceleration, extendon_acceleration=config.default_extension_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:805412074688b2e7d49f3430
     await crane.moveExtendonTo(0.470154, speed=0.15, acceleration=config.default_extension_acceleration)  # @crane:ccb59e0ce8447a6bca6e6780
     await crane.moveYawAndEnd(-211.112849, 152, yaw_speed=42, end_speed=160, yaw_acceleration=config.default_yaw_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:39761c05c2c4ebb530bcea79
     await crane.moveExtendonTo(0.97369, speed=0.29, acceleration=config.default_extension_acceleration)  # @crane:fcb844f0f975af9852ac19a2
@@ -76,7 +77,7 @@ async def program():
     await crane.moveYawAndEnd(-231.898631, 60, yaw_speed=28, end_speed=70, yaw_acceleration=config.default_yaw_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:0b992beda1241f8fa7da0e33
     await crane.moveTo(-0.46874, 0.220529, 60, yaw_speed=25, extendon_speed=0.28, end_speed=80, yaw_acceleration=config.default_yaw_acceleration, extendon_acceleration=config.default_extension_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:8dd42dfea7000005a3e45e3b
     await crane.moveExtendonTo(0.686433, speed=0.2, acceleration=config.default_extension_acceleration)  # @crane:a209afaefb012e5243dcc3e5
-    await crane.moveYawAndEnd(-209.585573, -20, yaw_speed=25, end_speed=70, yaw_acceleration=config.default_yaw_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:ddae2533d33cf8d2ba69c2a5
+    await crane.moveYawAndEnd(-209.585573, -20, yaw_speed=30, end_speed=84, yaw_acceleration=config.default_yaw_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:ddae2533d33cf8d2ba69c2a5
     await crane.moveExtendonTo(0.582248, speed=0.16, acceleration=config.default_extension_acceleration)  # @crane:ef2d98134c75cbab4d334907
 
     await crane.moveTo(-0.462897, 0.114738, -5, yaw_speed=25, extendon_speed=0.13, end_speed=50, yaw_acceleration=config.default_yaw_acceleration, extendon_acceleration=config.default_extension_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:51487457dc5d229527325323
@@ -91,7 +92,8 @@ async def program():
     await crane.moveTo(-0.063407, 0.389781, 265, yaw_speed=30, extendon_speed=0.28, end_speed=120, yaw_acceleration=config.default_yaw_acceleration, extendon_acceleration=config.default_extension_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:8b0a90280444faca8dee4f98
     await helper.checkColor(0.395, 4)  # @crane:a684fe7e21cfe92710a3a2e7
     await crane.moveTo(-0.264842, 0.356422, 280, yaw_speed=36, extendon_speed=0.12, end_speed=70, yaw_acceleration=config.default_yaw_acceleration, extendon_acceleration=config.default_extension_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:898feb4c8af18c9607477529
-    await crane.moveYawAndEnd(-209.689829, 355, yaw_speed=27, end_speed=90, yaw_acceleration=config.default_yaw_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:05a4da7d58404728adbad2c8
+    await crane.moveYawAndEnd(-209.689829, 355, yaw_speed=30, end_speed=99, yaw_acceleration=config.default_yaw_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:05a4da7d58404728adbad2c8
     await crane.moveExtendonTo(0.435409, speed=config.default_extension_speed, acceleration=config.default_extension_acceleration)  # @crane:491efa02824351f319ac2082
 
-    await crane.moveYawAndEnd(-198.797466, 350, yaw_speed=25, end_speed=80, yaw_acceleration=config.default_yaw_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:302f1bbcc7e68c6ca3f21435
+    await crane.moveYawAndEnd(-197.201934, 340, yaw_speed=30, end_speed=80, yaw_acceleration=config.default_yaw_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:302f1bbcc7e68c6ca3f21435
+    await crane.moveExtendonTo(0.427819, speed=0.26, acceleration=config.default_extension_acceleration)  # @crane:c4585fd627819b6d33be6c69
