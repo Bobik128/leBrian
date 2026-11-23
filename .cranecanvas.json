@@ -2250,7 +2250,7 @@
       "source": "src/program_actions.py",
       "label": "Chceck Color",
       "color": null,
-      "scale": 1
+      "scale": 0.5
     },
     {
       "id": "8b0a90280444faca8dee4f98",
@@ -2326,6 +2326,76 @@
       "id": "c4585fd627819b6d33be6c69",
       "source": "src/program_actions.py",
       "label": "Move Extendon",
+      "color": null,
+      "scale": 1
+    },
+    {
+      "id": "a6bef9b29cf3c1e3c782c541",
+      "source": "src/program_actions.py",
+      "label": "Move Extendon",
+      "color": null,
+      "scale": 1
+    },
+    {
+      "id": "7817b607afad094718b15e5f",
+      "source": "src/program_actions.py",
+      "label": "Yaw + end",
+      "color": null,
+      "scale": 1
+    },
+    {
+      "id": "9212054b32294139551a0f12",
+      "source": "src/program_actions.py",
+      "label": "Move Extendon",
+      "color": null,
+      "scale": 1
+    },
+    {
+      "id": "be50ac9615c7f0a4aa250451",
+      "source": "src/program_actions.py",
+      "label": "Yaw + end",
+      "color": null,
+      "scale": 1
+    },
+    {
+      "id": "1a4f9091b638aa90216cc871",
+      "source": "src/program_actions.py",
+      "label": "Extension + end",
+      "color": null,
+      "scale": 1
+    },
+    {
+      "id": "0fd59a136df33ca3e57bf65c",
+      "source": "src/program_actions.py",
+      "label": "Move Extendon",
+      "color": null,
+      "scale": 1
+    },
+    {
+      "id": "99ff8974c2d7e9ee092b094c",
+      "source": "src/program_actions.py",
+      "label": "Yaw + end",
+      "color": null,
+      "scale": 1
+    },
+    {
+      "id": "458f747f447340c41f3d190d",
+      "source": "src/program_actions.py",
+      "label": "Move Extendon",
+      "color": null,
+      "scale": 1
+    },
+    {
+      "id": "a8383a819eedcb42077d603a",
+      "source": "src/program_actions.py",
+      "label": "Move to",
+      "color": null,
+      "scale": 1
+    },
+    {
+      "id": "b37094f3013a242de4c71114",
+      "source": "src/program_actions.py",
+      "label": "Move to",
       "color": null,
       "scale": 1
     }

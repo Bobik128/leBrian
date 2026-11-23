@@ -24,7 +24,7 @@ async def checkColor(extendon_placeholder_pos: float = 0.395, index: int = 1):
     for i in range(iterations):
         diff = end_angle - start_angle
         angle = start_angle + (diff/iterations)*i
-        await crane.moveEndToRelative(angle, 45)
+        await crane.moveEndToRelative(angle, 45/crane.SPEED_MODIFIER)
         measurements.append(await brick.getColor())
 
     clr1 = measurements.count(config.brick_orientations[index][0])
@@ -74,8 +74,8 @@ async def checkColor(extendon_placeholder_pos: float = 0.395, index: int = 1):
             crane.moveExtendonTo(0.55, speed=0.10, acceleration=50)
         )
         await asyncio.gather(
-            crane.moveYawTo(base_yaw - 29, 28),
-            crane.moveEndToRelative(190, 60),
+            crane.moveYawTo(base_yaw - 30, 30),
+            crane.moveEndToRelative(200, 60),
             crane.moveExtendonTo(0.5, speed=0.156, acceleration=50)
         )
         # await crane.moveExtendonTo(0.55, speed=0.25, acceleration=50)
@@ -83,15 +83,15 @@ async def checkColor(extendon_placeholder_pos: float = 0.395, index: int = 1):
         # print(f"Clr OK for {index}: det. {color}")
         await crane.moveExtendonTo(0.6, speed=0.25, acceleration=50)
         await asyncio.gather(
-            crane.moveEndToRelative(129, 72),
-            crane.moveExtendonTo(0.48, speed=0.132, acceleration=50),
-            crane.moveYawTo(base_yaw - 45, speed=36)
+            crane.moveEndToRelative(129, 65*0.9),
+            crane.moveExtendonTo(0.48, speed=0.132*0.9, acceleration=50),
+            crane.moveYawTo(base_yaw - 45, speed=36*0.9)
         )
         await crane.moveEndToRelative(100, 80)
         await crane.moveExtendonTo(0.7, speed=0.25, acceleration=50)
         await asyncio.gather(
             crane.moveEndToRelative(196, 90),
-            crane.moveYawTo(base_yaw - 40, speed=20) # useless
+            crane.moveYawTo(base_yaw - 41, speed=20) # useless
         )
         await asyncio.gather(
             crane.moveEndToRelative(196, 80),

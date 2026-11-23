@@ -18,9 +18,11 @@ EXTENDON_MIN = 0.2
 END_RATIO = -0.5988
 YAW_RATIO = 1/7
 
-KP: float = 4.0
-KI: float = 0.01
-KD: float = 0.0001
+KP: float = 3.0
+KI: float = 0.007
+KD: float = 0.00005
+
+SPEED_MODIFIER:float = 1.3
 
 def _check_timeout(start_ms, timeout, message):
     if time.ticks_diff(time.ticks_ms(), start_ms) >= timeout * 1000.0:
@@ -29,7 +31,7 @@ def _check_timeout(start_ms, timeout, message):
 def _clamp(value, min_value, max_value):
     return max(min_value, min(value, max_value))
 
-async def moveYawTo(target_angle_deg: float, speed: float = 100.0, acceleration: float = 1000.0, tolerance: float = 1.1, timeout: float = 8.0, timewait: float = 100):
+async def moveYawTo(target_angle_deg: float, speed: float = 100.0, acceleration: float = 1000.0, tolerance: float = 1.1, timeout: float = 8.0, timewait: float = 50):
     global yawMotor, KP, KI, KD
     # yawMotor.set_acceleration_limit(int(acceleration))
     pid_state = pid.PIDState()
@@ -50,7 +52,7 @@ async def moveYawTo(target_angle_deg: float, speed: float = 100.0, acceleration:
         speed_out = _clamp(output, -speed, speed)
         print(current_angle)
         print(target_angle_deg)
-        yawMotor.run_at_speed(int(speed_out / YAW_RATIO))
+        yawMotor.run_at_speed(int(speed_out / YAW_RATIO)*SPEED_MODIFIER)
         await asyncio.sleep(0.01)
 
     timestart = time.ticks_ms()
@@ -83,7 +85,7 @@ async def moveEndToRaw(target_deg: float, speed: float = 100.0, acceleration: fl
     global endMotor
     target_angle = int(target_deg / END_RATIO)
     # endMotor.set_acceleration_limit(int(acceleration))
-    endMotor.rotate_to(target_angle, int(speed / END_RATIO), timeout_ms=0)
+    endMotor.rotate_to(target_angle, int(speed / END_RATIO)*SPEED_MODIFIER, timeout_ms=0)
 
     while not endMotor.is_done():
         await asyncio.sleep(0.01)
@@ -98,7 +100,7 @@ async def moveExtendonTo(target: float, speed: float = 0.3, acceleration: float 
     target_angle = -int((EXTENDON_MAX - target) * EXTENDON_CONVERSION)
     # extendonMotor.set_acceleration_limit(int(acceleration))
     print("started noneblocking")
-    extendonMotor.rotate_to(target_angle, int(speed * EXTENDON_CONVERSION), timeout_ms=0)
+    extendonMotor.rotate_to(target_angle, int(speed * EXTENDON_CONVERSION*SPEED_MODIFIER), timeout_ms=0)
 
     while not extendonMotor.is_done():
         await asyncio.sleep(0.01)
@@ -125,7 +127,7 @@ async def moveYawAndEnd(
         end_speed: float,
         yaw_acceleration: float = 600.0,
         end_acceleration: float = 1000.0,
-        timewait: float = 100
+        timewait: float = 50
     ):
     await asyncio.gather(
         moveYawTo(yaw_target, speed=yaw_speed, acceleration=yaw_acceleration, timewait=timewait),
@@ -134,7 +136,7 @@ async def moveYawAndEnd(
 
 async def moveEndBy(angle: float, speed: float):
     global END_RATIO
-    endMotor.rotate_to(int((endMotor.current_angle() + angle / END_RATIO)), speed=(speed / END_RATIO), timeout_ms=0)
+    endMotor.rotate_to(int((endMotor.current_angle() + angle / END_RATIO)), speed=(speed / END_RATIO)*SPEED_MODIFIER, timeout_ms=0)
     
     while not endMotor.is_done():
         await asyncio.sleep(0.01)
@@ -194,9 +196,9 @@ async def rotateRoundOffPivot(
         v_of_extendon: float = math.cos(alpha + beta) * angular_speed_rad * radius
         v_of_yaw: float = math.sin(alpha + beta) * (angular_speed_rad * radius / dist_to_knee)
 
-        yawMotor.run_at_speed(math.degrees(v_of_yaw) / YAW_RATIO)
-        extendonMotor.run_at_speed(v_of_extendon * EXTENDON_CONVERSION)
-        endMotor.run_at_speed(angular_speed_deg / END_RATIO)
+        yawMotor.run_at_speed((math.degrees(v_of_yaw) / YAW_RATIO)*SPEED_MODIFIER)
+        extendonMotor.run_at_speed(v_of_extendon * EXTENDON_CONVERSION*SPEED_MODIFIER)
+        endMotor.run_at_speed((angular_speed_deg / END_RATIO)*SPEED_MODIFIER)
 
         await asyncio.sleep(0.01)
     
@@ -214,7 +216,7 @@ async def moveTo(
         yaw_acceleration: float = 600.0,
         extendon_acceleration: float = 600.0,
         end_acceleration: float = 1000.0,
-        timewait: float = 100
+        timewait: float = 50
     ):
 
     start_yaw = brick.gyroAngle() * GYRO_SIGN
