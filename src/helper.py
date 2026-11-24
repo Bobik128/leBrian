@@ -83,7 +83,7 @@ async def checkColor(extendon_placeholder_pos: float = 0.395, index: int = 1):
         # print(f"Clr OK for {index}: det. {color}")
         await crane.moveExtendonTo(0.6, speed=0.25, acceleration=50)
         await asyncio.gather(
-            crane.moveEndToRelative(129, 65*0.9),
+            crane.moveEndToRelative(129, 60*0.9),
             crane.moveExtendonTo(0.48, speed=0.132*0.9, acceleration=50),
             crane.moveYawTo(base_yaw - 45, speed=36*0.9)
         )
