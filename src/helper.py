@@ -40,11 +40,11 @@ async def checkColor(extendon_placeholder_pos: float = 0.395, index: int = 1, th
 
     if config.brick_orientations[index][0] == ColorSensorEV3.Color.YELLOW:
         clr1 += measurements.count(ColorSensorEV3.Color.BROWN)
-        clr1 = clr1*1.1
+        clr1 = clr1*1.5
     
     if config.brick_orientations[index][1] == ColorSensorEV3.Color.YELLOW:
         clr2 += measurements.count(ColorSensorEV3.Color.BROWN)
-        clr2 = clr2*1.1
+        clr2 = clr2*1.5
 
     await asyncio.sleep(0.5)
     color = await brick.getColor()
