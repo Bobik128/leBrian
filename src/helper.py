@@ -77,7 +77,7 @@ async def checkColor(extendon_placeholder_pos: float = 0.395, index: int = 1, th
         )
         if the_specail_one:
             await asyncio.gather(
-                crane.moveYawTo(base_yaw - 30, 30),
+                crane.moveYawTo(base_yaw - 33, 32),
                 crane.moveEndToRelative(195, 60),
                 crane.moveExtendonTo(0.55, speed=0.156, acceleration=50)
             )
