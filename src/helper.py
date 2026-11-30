@@ -24,7 +24,7 @@ async def checkColor(extendon_placeholder_pos: float = 0.395, index: int = 1, th
     for i in range(iterations):
         diff = end_angle - start_angle
         angle = start_angle + (diff/iterations)*i
-        await crane.moveEndToRelative(angle, 45/crane.SPEED_MODIFIER)
+        await crane.moveEndToRelative(angle, 50/crane.SPEED_MODIFIER)
         measurements.append(await brick.getColor())
 
     clr1 = measurements.count(config.brick_orientations[index][0])
@@ -40,11 +40,11 @@ async def checkColor(extendon_placeholder_pos: float = 0.395, index: int = 1, th
 
     if config.brick_orientations[index][0] == ColorSensorEV3.Color.YELLOW:
         clr1 += measurements.count(ColorSensorEV3.Color.BROWN)
-        clr1 = clr1*1.5
+        clr1 = clr1*1.7
     
     if config.brick_orientations[index][1] == ColorSensorEV3.Color.YELLOW:
         clr2 += measurements.count(ColorSensorEV3.Color.BROWN)
-        clr2 = clr2*1.5
+        clr2 = clr2*1.7
 
     await asyncio.sleep(0.5)
     color = await brick.getColor()
@@ -77,7 +77,7 @@ async def checkColor(extendon_placeholder_pos: float = 0.395, index: int = 1, th
         )
         if the_specail_one:
             await asyncio.gather(
-                crane.moveYawTo(base_yaw - 33, 32),
+                crane.moveYawTo(base_yaw - 35, 32),
                 crane.moveEndToRelative(195, 60),
                 crane.moveExtendonTo(0.55, speed=0.156, acceleration=50)
             )

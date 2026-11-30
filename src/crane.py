@@ -18,8 +18,8 @@ EXTENDON_MIN = 0.2
 END_RATIO = -0.5988
 YAW_RATIO = 1/7
 
-KP: float = 3.0
-KI: float = 0.007
+KP: float = 3.1
+KI: float = 0.009
 KD: float = 0.00005
 
 SPEED_MODIFIER:float = 1.3
