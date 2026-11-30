@@ -10,7 +10,7 @@ import sys
 import crane
 import config
 
-async def checkColor(extendon_placeholder_pos: float = 0.395, index: int = 1, the_specail_one: bool = False):
+async def checkColor(extendon_placeholder_pos: float = 0.395, index: int = 1, colors_table: dict = None, the_specail_one: bool = False):
     await crane.moveExtendonTo(extendon_placeholder_pos, speed=0.25, acceleration=50)
     
     base_yaw = brick.gyroAngle()*crane.GYRO_SIGN
@@ -27,22 +27,22 @@ async def checkColor(extendon_placeholder_pos: float = 0.395, index: int = 1, th
         await crane.moveEndToRelative(angle, 50/crane.SPEED_MODIFIER)
         measurements.append(await brick.getColor())
 
-    clr1 = measurements.count(config.brick_orientations[index][0])
-    clr2 = measurements.count(config.brick_orientations[index][1])
+    clr1 = measurements.count(colors_table[index][0])
+    clr2 = measurements.count(colors_table[index][1])
 
-    if config.brick_orientations[index][0] == ColorSensorEV3.Color.RED:
+    if colors_table[index][0] == ColorSensorEV3.Color.RED:
         clr1 += measurements.count(ColorSensorEV3.Color.BROWN)
         clr1 = clr1*1.5
     
-    if config.brick_orientations[index][1] == ColorSensorEV3.Color.RED:
+    if colors_table[index][1] == ColorSensorEV3.Color.RED:
         clr2 += measurements.count(ColorSensorEV3.Color.BROWN)
         clr2 = clr2*1.5
 
-    if config.brick_orientations[index][0] == ColorSensorEV3.Color.YELLOW:
+    if colors_table[index][0] == ColorSensorEV3.Color.YELLOW:
         clr1 += measurements.count(ColorSensorEV3.Color.BROWN)
         clr1 = clr1*1.7
     
-    if config.brick_orientations[index][1] == ColorSensorEV3.Color.YELLOW:
+    if colors_table[index][1] == ColorSensorEV3.Color.YELLOW:
         clr2 += measurements.count(ColorSensorEV3.Color.BROWN)
         clr2 = clr2*1.7
 
