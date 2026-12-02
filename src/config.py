@@ -28,10 +28,9 @@ bricks_field_a: dict[int, ColorSensorEV3.Color] = {
 }
 bricks_field_b: dict[int, ColorSensorEV3.Color] = {
     1: (ColorSensorEV3.Color.YELLOW, ColorSensorEV3.Color.GREEN),
-    2: (ColorSensorEV3.Color.GREEN, ColorSensorEV3.Color.RED),
-    3: (ColorSensorEV3.Color.RED, ColorSensorEV3.Color.BLUE),
-    4: (ColorSensorEV3.Color.BLUE, ColorSensorEV3.Color.GREEN),
-    5: (ColorSensorEV3.Color.BLUE, ColorSensorEV3.Color.GREEN)
+    2: (ColorSensorEV3.Color.GREEN, ColorSensorEV3.Color.BLUE),
+    3: (ColorSensorEV3.Color.BLUE, ColorSensorEV3.Color.RED),
+    4: (ColorSensorEV3.Color.RED, ColorSensorEV3.Color.BLUE)    
 }
 bricks_field_c: dict[int, ColorSensorEV3.Color] = {
     1: (ColorSensorEV3.Color.YELLOW, ColorSensorEV3.Color.GREEN),
