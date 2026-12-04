@@ -55,7 +55,7 @@ async def program():
 
     await crane.moveTo(-0.517716, 0.024483, 340, yaw_speed=config.default_yaw_speed, extendon_speed=config.default_extension_speed, end_speed=config.default_end_motor_speed, yaw_acceleration=config.default_yaw_acceleration, extendon_acceleration=config.default_extension_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:81e1d3d06c4ef816a16cac11
 
-    await brick_4_place(config.bricks_default_field)
+    await brick_4_place(config.bricks_default_field, 0)
 
     await crane.moveTo(-0.602346, 0.563958, 120, yaw_speed=32, extendon_speed=0.18, end_speed=120, yaw_acceleration=config.default_yaw_acceleration, extendon_acceleration=config.default_extension_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:a1c48135b98c8df47ac6e28a
     await crane.moveYawAndEnd(-231.508395, 80, yaw_speed=28, end_speed=60, yaw_acceleration=config.default_yaw_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:0b992beda1241f8fa7da0e33

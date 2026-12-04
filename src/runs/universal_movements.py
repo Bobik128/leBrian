@@ -45,12 +45,12 @@ async def brick_3_place(color_table: dict = None):
 
     #end of brick 3
 
-async def brick_4_place(color_table: dict = None):
+async def brick_4_place(color_table: dict = None, offset: float = 0):
     #Brick  start 4
     await helper.checkColor(0.410, 3, color_table, the_specail_one=True)  # @crane:4864a0c647eb7f651a3fd322
-    await crane.moveTo(-0.437793, -0.076145, -10, yaw_speed=29, extendon_speed=0.18, end_speed=60, yaw_acceleration=config.default_yaw_acceleration, extendon_acceleration=config.default_extension_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:471d2725b0a2483805a290c8
-    await crane.moveTo(-0.38212, -0.152355, -10, yaw_speed=config.default_yaw_speed, extendon_speed=0.12, end_speed=config.default_end_motor_speed, yaw_acceleration=config.default_yaw_acceleration, extendon_acceleration=config.default_extension_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:c537da776879afc812d187df
-    await crane.moveTo(-0.541173, -0.087546, -10, yaw_speed=25, extendon_speed=0.15, end_speed=60, yaw_acceleration=config.default_yaw_acceleration, extendon_acceleration=config.default_extension_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:f30608be8eacf46f300977f4
+    await crane.moveTo(-0.437793, -0.076145, 350 + offset, yaw_speed=29, extendon_speed=0.18, end_speed=60, yaw_acceleration=config.default_yaw_acceleration, extendon_acceleration=config.default_extension_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:471d2725b0a2483805a290c8
+    await crane.moveTo(-0.38212, -0.152355, 350 + offset, yaw_speed=config.default_yaw_speed, extendon_speed=0.12, end_speed=config.default_end_motor_speed, yaw_acceleration=config.default_yaw_acceleration, extendon_acceleration=config.default_extension_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:c537da776879afc812d187df
+    await crane.moveTo(-0.541173, -0.087546, 350 + offset, yaw_speed=25, extendon_speed=0.15, end_speed=60, yaw_acceleration=config.default_yaw_acceleration, extendon_acceleration=config.default_extension_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:f30608be8eacf46f300977f4
     # brick end 4
 
 async def brick_5_place():
