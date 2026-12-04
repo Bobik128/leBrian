@@ -4265,6 +4265,131 @@
       "label": "Move to",
       "color": null,
       "scale": 1
+    },
+    {
+      "id": "a09b2a469d7a9649f4516c07",
+      "source": "src/runs/field_b.py",
+      "label": "Move to",
+      "color": null,
+      "scale": 1
+    },
+    {
+      "id": "b0da7f062f0e69682b86ff96",
+      "source": "src/runs/field_b.py",
+      "label": "Extension + end",
+      "color": null,
+      "scale": 1
+    },
+    {
+      "id": "5f3f6f120532e41b2f228cdc",
+      "source": "src/runs/field_b.py",
+      "label": "Move to",
+      "color": null,
+      "scale": 1
+    },
+    {
+      "id": "a5b50026022bf07c2d93637f",
+      "source": "src/runs/field_b.py",
+      "label": "Move Extendon",
+      "color": null,
+      "scale": 1
+    },
+    {
+      "id": "a4abb3863edc217b61e55b0d",
+      "source": "src/runs/field_b.py",
+      "label": "Yaw + end",
+      "color": null,
+      "scale": 1
+    },
+    {
+      "id": "41e05d3400fa14f710f3186e",
+      "source": "src/runs/field_b.py",
+      "label": "Move to",
+      "color": null,
+      "scale": 1
+    },
+    {
+      "id": "2389c0d9875588f31a8f620b",
+      "source": "src/runs/field_b.py",
+      "label": "Move Extendon",
+      "color": null,
+      "scale": 1
+    },
+    {
+      "id": "4cc925752d556b71b8e8bea5",
+      "source": "src/runs/field_b.py",
+      "label": "Move yaw",
+      "color": null,
+      "scale": 1
+    },
+    {
+      "id": "d34b2643a4f2833c3e47174f",
+      "source": "src/runs/field_b.py",
+      "label": "brick_1_place",
+      "color": null,
+      "scale": 1,
+      "functionRef": true
+    },
+    {
+      "id": "7b0c8d2a2794433adde57a02",
+      "source": "src/runs/field_b.py",
+      "label": "brick_2_place",
+      "color": null,
+      "scale": 1,
+      "functionRef": true
+    },
+    {
+      "id": "232ee713dda0048ca200d7e0",
+      "source": "src/runs/field_b.py",
+      "label": "brick_3_place",
+      "color": null,
+      "scale": 1,
+      "functionRef": true
+    },
+    {
+      "id": "19186ca6333c912fc17b35b7",
+      "source": "src/runs/field_b.py",
+      "label": "brick_4_place",
+      "color": null,
+      "scale": 1,
+      "functionRef": true
+    },
+    {
+      "id": "8634b49db3f6e1ab80cf083c",
+      "source": "src/runs/field_b.py",
+      "label": "brick_5_place",
+      "color": null,
+      "scale": 1,
+      "functionRef": true
+    },
+    {
+      "id": "ffa03f028dd5f58d7f334928",
+      "source": "src/runs/field_b.py",
+      "label": "brick_6_place",
+      "color": null,
+      "scale": 1,
+      "functionRef": true
+    },
+    {
+      "id": "a8383a819eedcb42077d603a",
+      "source": "src/runs/field_b.py",
+      "label": "Move to",
+      "color": null,
+      "scale": 1
+    },
+    {
+      "id": "b37094f3013a242de4c71114",
+      "source": "src/runs/field_b.py",
+      "label": "Move to",
+      "color": null,
+      "scale": 1
+    },
+    {
+      "id": "3634572ad073be5ed5bfd7c9",
+      "source": "src/runs/field_b.py",
+      "label": "Yaw + end",
+      "color": null,
+      "scale": 1
     }
   ],
   "templateVersion": 2
