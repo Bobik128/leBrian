@@ -31,6 +31,15 @@ async def program():
 
     await brick_1_place()
 
+    await crane.moveTo(0.03194, -0.479738, 88.55691, yaw_speed=config.default_yaw_speed, extendon_speed=config.default_extension_speed, end_speed=config.default_end_motor_speed, yaw_acceleration=config.default_yaw_acceleration, extendon_acceleration=config.default_extension_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:373e99072d6505586e640fd9
+    await crane.moveYawAndEnd(-17.074192, -20, yaw_speed=config.default_yaw_speed, end_speed=config.default_end_motor_speed, yaw_acceleration=config.default_yaw_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:a0f48c7924c18c656df4caf6
+    await crane.moveExtendonTo(0.892351, speed=config.default_extension_speed, acceleration=config.default_extension_acceleration)  # @crane:5cbdb8734592e1616d6fa346
+    await crane.moveYawAndEnd(-6.848259, 10, yaw_speed=config.default_yaw_speed, end_speed=config.default_end_motor_speed, yaw_acceleration=config.default_yaw_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:fd2ac19a822c9a95b47453e0
+    await crane.moveExtendonAndEnd(0.47483, 100, extendon_speed=0.3, end_speed=90)  # @crane:d798c6dd0c8afaa228b1ba90
+    await crane.moveYawAndEnd(-89.314068, 100, yaw_speed=config.default_yaw_speed, end_speed=config.default_end_motor_speed, yaw_acceleration=config.default_yaw_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:7b2db1e41085ed4577fd60f8
+    
+    await brick_2_place(config.bricks_field_a)
+
     await crane.moveTo(-0.034353, -0.517945, 88.55691, yaw_speed=config.default_yaw_speed, extendon_speed=config.default_extension_speed, end_speed=config.default_end_motor_speed, yaw_acceleration=config.default_yaw_acceleration, extendon_acceleration=config.default_extension_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:273d18bf5edcff0930bfbb55
     await crane.moveYawAndEnd(-53.095322, -89.312063, yaw_speed=42, end_speed=160, yaw_acceleration=config.default_yaw_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:1d1d7a978f19a45c080a11bc
     await crane.moveExtendonTo(0.789866, speed=0.28, acceleration=config.default_extension_acceleration)  # @crane:1094c11601ec27e07e883b21
@@ -38,38 +47,33 @@ async def program():
     await crane.moveExtendonAndEnd(0.495381, 65.743828, extendon_speed=0.28, end_speed=50)  # @crane:d5f9d999cb8b5cfaff8c17e6
     await crane.moveYawAndEnd(-90.031826, 65.743828, yaw_speed=42, end_speed=60, yaw_acceleration=config.default_yaw_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:298375d67f5ccf84e602f487
 
-    await brick_2_place(config.bricks_field_a)
+    
+    await brick_3_place(config.bricks_field_a) 
 
     await crane.moveTo(-0.148899, -0.601424, -100, yaw_speed=28, extendon_speed=0.28, end_speed=180, yaw_acceleration=config.default_yaw_acceleration, extendon_acceleration=config.default_extension_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:9ce9f328abcbf05805ca4542
     await crane.moveYawTo(-79.929377, speed=32, acceleration=config.default_yaw_acceleration)  # @crane:1dc23a4b48d382bc11de6fbd
     # crane.endMotor.reset_angle(-90 * crane.END_RATIO)
     await crane.moveYawAndEnd(-68.47276, 20, yaw_speed=25, end_speed=120, yaw_acceleration=config.default_yaw_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:73c75efc3c0815b566d5e80b
-    await crane.moveTo(-0.000444, -0.475913, 70, yaw_speed=25, extendon_speed=0.2, end_speed=120, yaw_acceleration=config.default_yaw_acceleration, extendon_acceleration=config.default_extension_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:4bae22eab120a52c0cad9cde
-    
-    await brick_3_place(config.bricks_field_a) 
-
-    await crane.moveYawAndEnd(-211.112849, 152, yaw_speed=42, end_speed=160, yaw_acceleration=config.default_yaw_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:39761c05c2c4ebb530bcea79
-    await crane.moveExtendonTo(0.989061, speed=0.29, acceleration=config.default_extension_acceleration)  # @crane:fcb844f0f975af9852ac19a2
-    await crane.moveYawAndEnd(-203.961897, 180, yaw_speed=20, end_speed=70, yaw_acceleration=config.default_yaw_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:003808e626eb6c57b98717d0
-    await crane.moveExtendonAndEnd(0.664876, 210, extendon_speed=0.3, end_speed=90)  # @crane:08e3deb8fadf4f431d75bbaa
-
-    await crane.moveTo(-0.517716, 0.024483, 340, yaw_speed=config.default_yaw_speed, extendon_speed=config.default_extension_speed, end_speed=config.default_end_motor_speed, yaw_acceleration=config.default_yaw_acceleration, extendon_acceleration=config.default_extension_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:81e1d3d06c4ef816a16cac11
-
+    await crane.moveTo(0.010164, -0.555974, 70, yaw_speed=25, extendon_speed=0.2, end_speed=120, yaw_acceleration=config.default_yaw_acceleration, extendon_acceleration=config.default_extension_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:4bae22eab120a52c0cad9cde
+    await crane.moveYawTo(-180.798132, speed=config.default_yaw_speed, acceleration=config.default_yaw_acceleration)  # @crane:fba3e27e87fb15ba277453c5
+        
     await brick_4_place(config.bricks_field_a) 
 
-    await crane.moveTo(-0.602346, 0.563958, 120, yaw_speed=32, extendon_speed=0.18, end_speed=120, yaw_acceleration=config.default_yaw_acceleration, extendon_acceleration=config.default_extension_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:a1c48135b98c8df47ac6e28a
-    await crane.moveYawAndEnd(-231.508395, 80, yaw_speed=28, end_speed=60, yaw_acceleration=config.default_yaw_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:0b992beda1241f8fa7da0e33
-    await crane.moveTo(-0.46874, 0.220529, 60, yaw_speed=25, extendon_speed=0.28, end_speed=80, yaw_acceleration=config.default_yaw_acceleration, extendon_acceleration=config.default_extension_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:8dd42dfea7000005a3e45e3b
+    await crane.moveTo(-0.828673, -0.532849, 220, yaw_speed=32, extendon_speed=0.18, end_speed=120, yaw_acceleration=config.default_yaw_acceleration, extendon_acceleration=config.default_extension_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:a1c48135b98c8df47ac6e28a
+    await crane.moveYawAndEnd(-160.363146, 190, yaw_speed=28, end_speed=60, yaw_acceleration=config.default_yaw_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:0b992beda1241f8fa7da0e33
+    await crane.moveTo(-0.46874, 0.220529, 60, yaw_speed=25, extendon_speed=0.28, end_speed=50, yaw_acceleration=config.default_yaw_acceleration, extendon_acceleration=0.26, end_acceleration=config.default_end_acceleration)  # @crane:8dd42dfea7000005a3e45e3b
     await crane.moveExtendonTo(0.686433, speed=0.2, acceleration=config.default_extension_acceleration)  # @crane:a209afaefb012e5243dcc3e5
     await crane.moveYawAndEnd(-211.424712, -20, yaw_speed=30, end_speed=84, yaw_acceleration=config.default_yaw_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:ddae2533d33cf8d2ba69c2a5
     await crane.moveExtendonTo(0.582248, speed=0.16, acceleration=config.default_extension_acceleration)  # @crane:ef2d98134c75cbab4d334907
 
     await brick_5_place()
 
-    await crane.moveTo(-0.026909, 0.362851, 65, yaw_speed=40, extendon_speed=0.16, end_speed=120, yaw_acceleration=config.default_yaw_acceleration, extendon_acceleration=config.default_extension_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:21c0311e1cf161a5135c83c6
+    await crane.moveTo(-0.681617, 0.193714, 170, yaw_speed=40, extendon_speed=0.16, end_speed=120, yaw_acceleration=config.default_yaw_acceleration, extendon_acceleration=config.default_extension_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:21c0311e1cf161a5135c83c6
 
-    await crane.moveExtendonAndEnd(0.63449, 90, extendon_speed=0.3, end_speed=70)  # @crane:38ce9c36cb323fbf531214e6
-    await crane.moveYawAndEnd(-248.583829, 140, yaw_speed=25, end_speed=70, yaw_acceleration=config.default_yaw_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:8bc7b5b09ca2bc5e27afbfd4
+    await crane.moveExtendonAndEnd(0.943157, 180, extendon_speed=0.3, end_speed=70)  # @crane:38ce9c36cb323fbf531214e6
+    await crane.moveYawAndEnd(-187.578293, 190, yaw_speed=25, end_speed=70, yaw_acceleration=config.default_yaw_acceleration, end_acceleration=config.default_end_acceleration)  # @crane:8bc7b5b09ca2bc5e27afbfd4
+    await crane.moveExtendonAndEnd(0.556529, 320, extendon_speed=0.3, end_speed=90)  # @crane:514a5c3c801aae64c4f96739
+    await crane.moveYawTo(-271.546122, speed=config.default_yaw_speed, acceleration=config.default_yaw_acceleration)  # @crane:d49b307bcd25640082725ce8
 
     await brick_6_place(config.bricks_field_a) 
 
