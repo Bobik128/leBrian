@@ -413,7 +413,8 @@
     "src/runs/universal_movements.py",
     "src/runs/field_b.py",
     "src/runs/field_a.py",
-    "src/runs/field_c.py"
+    "src/runs/field_c.py",
+    "src/crane.py"
   ],
   "objects": [
     {
@@ -4453,6 +4454,289 @@
       "label": "Move yaw",
       "color": null,
       "scale": 1
+    },
+    {
+      "id": "0c574ab1fe5eadc341b550d4",
+      "source": "src/crane.py",
+      "label": "Wait",
+      "color": null,
+      "scale": 1
+    },
+    {
+      "id": "e6b9ea22f265881e1d504602",
+      "source": "src/crane.py",
+      "label": "Wait",
+      "color": null,
+      "scale": 1
+    },
+    {
+      "id": "4e55f45adf110360a74d5e84",
+      "source": "src/crane.py",
+      "label": "moveEndToRaw",
+      "color": null,
+      "scale": 1,
+      "functionRef": true
+    },
+    {
+      "id": "d9a0c07292ff73056a7188f8",
+      "source": "src/crane.py",
+      "label": "Wait",
+      "color": null,
+      "scale": 1
+    },
+    {
+      "id": "12d96994d86b93c579834a74",
+      "source": "src/crane.py",
+      "label": "Wait",
+      "color": null,
+      "scale": 1
+    },
+    {
+      "id": "a1bd14db24c73ca9beffdad1",
+      "source": "src/crane.py",
+      "label": "Wait",
+      "color": null,
+      "scale": 1
+    },
+    {
+      "id": "dc1d2087c69147484c0357d9",
+      "source": "src/crane.py",
+      "label": "moveEndToRaw",
+      "color": null,
+      "scale": 1,
+      "functionRef": true
+    },
+    {
+      "id": "e45f0e2ab11c9a7581eb57b0",
+      "source": "src/crane.py",
+      "label": "moveEndToRaw",
+      "color": null,
+      "scale": 1,
+      "functionRef": true
+    },
+    {
+      "id": "04034039c30dd9a51511eadd",
+      "source": "src/crane.py",
+      "label": "rotateRoundOffPivot",
+      "color": null,
+      "scale": 1,
+      "functionRef": true
+    },
+    {
+      "id": "d6601668550e2c87986528f1",
+      "source": "src/crane.py",
+      "label": "Wait",
+      "color": null,
+      "scale": 1
+    },
+    {
+      "id": "5704601256d024ff970bce1f",
+      "source": "src/crane.py",
+      "label": "Wait",
+      "color": null,
+      "scale": 1
+    },
+    {
+      "id": "83387d706c343a86c2dc7ccb",
+      "source": "src/crane.py",
+      "label": "Wait",
+      "color": null,
+      "scale": 1
+    },
+    {
+      "id": "f6da77d730465f57022fd4e2",
+      "source": "src/crane.py",
+      "label": "Wait for button",
+      "color": null,
+      "scale": 1
+    },
+    {
+      "id": "ac76da12e825445c3a5de3fb",
+      "source": "src/crane.py",
+      "label": "Wait",
+      "color": null,
+      "scale": 1
+    },
+    {
+      "id": "306fefb9a18db5446b8c3aaf",
+      "source": "src/crane.py",
+      "label": "Wait",
+      "color": null,
+      "scale": 1
+    },
+    {
+      "id": "fc6e5fc8a24cce01f2e6d3b9",
+      "source": "src/crane.py",
+      "label": "Wait",
+      "color": null,
+      "scale": 1
+    },
+    {
+      "id": "0d32209ca0cf6af29b70fa09",
+      "source": "src/crane.py",
+      "label": "moveExtendonTo",
+      "color": null,
+      "scale": 1,
+      "functionRef": true
+    },
+    {
+      "id": "ee5c4f5ab049f2abaae412ca",
+      "source": "src/crane.py",
+      "label": "Wait",
+      "color": null,
+      "scale": 1
+    },
+    {
+      "id": "2b9fde9360fe577aea3d6975",
+      "source": "src/crane.py",
+      "label": "_check_timeout",
+      "color": null,
+      "scale": 1,
+      "functionRef": true
+    },
+    {
+      "id": "dafaee06a67ab42728bcbdb9",
+      "source": "src/crane.py",
+      "label": "Wait",
+      "color": null,
+      "scale": 1
+    },
+    {
+      "id": "c2c5905e09ab5527a447a456",
+      "source": "src/crane.py",
+      "label": "_wait_ready",
+      "color": null,
+      "scale": 1,
+      "functionRef": true
+    },
+    {
+      "id": "79a98a74c163f1db483e8c8a",
+      "source": "src/crane.py",
+      "label": "initYawMotor",
+      "color": null,
+      "scale": 1,
+      "functionRef": true
+    },
+    {
+      "id": "b6c0721b442b8d31b7c4cbb0",
+      "source": "src/crane.py",
+      "label": "initEndMotor",
+      "color": null,
+      "scale": 1,
+      "functionRef": true
+    },
+    {
+      "id": "e241f5e926dcce06508e402f",
+      "source": "src/crane.py",
+      "label": "initExtendonMotor",
+      "color": null,
+      "scale": 1,
+      "functionRef": true
+    },
+    {
+      "id": "bb975de3b5ddc224a442e05f",
+      "source": "src/runs/field_c.py",
+      "label": "brick_1_place",
+      "color": null,
+      "scale": 1,
+      "functionRef": true
+    },
+    {
+      "id": "48c9b05a8557628b19ae015c",
+      "source": "src/runs/field_c.py",
+      "label": "brick_2_place",
+      "color": null,
+      "scale": 1,
+      "functionRef": true
+    },
+    {
+      "id": "d598c435f059edec22329adc",
+      "source": "src/runs/field_c.py",
+      "label": "brick_3_place",
+      "color": null,
+      "scale": 1,
+      "functionRef": true
+    },
+    {
+      "id": "955038df43e82ca447cfb4d4",
+      "source": "src/runs/field_c.py",
+      "label": "Move yaw",
+      "color": null,
+      "scale": 1
+    },
+    {
+      "id": "ba338926ec1bbb27e0369786",
+      "source": "src/runs/field_c.py",
+      "label": "Extension + end",
+      "color": null,
+      "scale": 1
+    },
+    {
+      "id": "c57660c8e2fd8a2045a55350",
+      "source": "src/runs/field_c.py",
+      "label": "Extension + end",
+      "color": null,
+      "scale": 1
+    },
+    {
+      "id": "3b604bff318a4db910f74ea1",
+      "source": "src/runs/field_c.py",
+      "label": "Yaw + end",
+      "color": null,
+      "scale": 1
+    },
+    {
+      "id": "c4794d2b3eb7ca65ea2033e6",
+      "source": "src/runs/field_c.py",
+      "label": "Move to",
+      "color": null,
+      "scale": 1
+    },
+    {
+      "id": "b4e79adb6fd8e90738a27219",
+      "source": "src/runs/field_c.py",
+      "label": "brick_4_place",
+      "color": null,
+      "scale": 1,
+      "functionRef": true
+    },
+    {
+      "id": "fd7db577a39f4a069baf04c3",
+      "source": "src/runs/field_c.py",
+      "label": "Extension + end",
+      "color": null,
+      "scale": 1
+    },
+    {
+      "id": "88fcba62feb845e2ed771fc4",
+      "source": "src/runs/field_c.py",
+      "label": "brick_5_place",
+      "color": null,
+      "scale": 1,
+      "functionRef": true
+    },
+    {
+      "id": "dc263b704068cd9e8f5bd06a",
+      "source": "src/runs/field_c.py",
+      "label": "Move Extendon",
+      "color": null,
+      "scale": 1
+    },
+    {
+      "id": "0db22056cbe3561a1d2abb3c",
+      "source": "src/runs/field_c.py",
+      "label": "brick_6_place",
+      "color": null,
+      "scale": 1,
+      "functionRef": true
+    },
+    {
+      "id": "cac4e117c286e44542615841",
+      "source": "src/runs/field_c.py",
+      "label": "brick_7_place",
+      "color": null,
+      "scale": 1,
+      "functionRef": true
     }
   ],
   "templateVersion": 2

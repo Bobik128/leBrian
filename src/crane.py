@@ -53,7 +53,7 @@ async def moveYawTo(target_angle_deg: float, speed: float = 100.0, acceleration:
         # # print(current_angle)
         # # print(target_angle_deg)
         yawMotor.run_at_speed(int(speed_out / YAW_RATIO)*SPEED_MODIFIER)
-        await asyncio.sleep(0.01)
+        await asyncio.sleep(0.01)  # @crane:0c574ab1fe5eadc341b550d4
 
     timestart = time.ticks_ms()
 
@@ -73,13 +73,13 @@ async def moveYawTo(target_angle_deg: float, speed: float = 100.0, acceleration:
             # print(current_angle)
             # print(target_angle_deg)
             yawMotor.run_at_speed(int(speed_out / YAW_RATIO))
-            await asyncio.sleep(0.01)
+            await asyncio.sleep(0.01)  # @crane:e6b9ea22f265881e1d504602
 
     yawMotor.hold()
 
 async def moveEndTo(target_deg: float, speed: float = 100.0, acceleration: float = 600.0):
     global yawMotor, GYRO_SIGN
-    await moveEndToRaw(int(target_deg - brick.gyroAngle() * GYRO_SIGN), speed)
+    await moveEndToRaw(int(target_deg - brick.gyroAngle() * GYRO_SIGN), speed)  # @crane:4e55f45adf110360a74d5e84
 
 async def moveEndToRaw(target_deg: float, speed: float = 100.0, acceleration: float = 600.0):
     global endMotor
@@ -88,7 +88,7 @@ async def moveEndToRaw(target_deg: float, speed: float = 100.0, acceleration: fl
     endMotor.rotate_to(target_angle, int(speed / END_RATIO)*SPEED_MODIFIER, timeout_ms=0)
 
     while not endMotor.is_done():
-        await asyncio.sleep(0.01)
+        await asyncio.sleep(0.01)  # @crane:d9a0c07292ff73056a7188f8
     endMotor.hold()
 
 async def moveExtendonTo(target: float, speed: float = 0.3, acceleration: float = 600.0):
@@ -103,7 +103,7 @@ async def moveExtendonTo(target: float, speed: float = 0.3, acceleration: float 
     extendonMotor.rotate_to(target_angle, int(speed * EXTENDON_CONVERSION*SPEED_MODIFIER), timeout_ms=0)
 
     while not extendonMotor.is_done():
-        await asyncio.sleep(0.01)
+        await asyncio.sleep(0.01)  # @crane:12d96994d86b93c579834a74
     extendonMotor.hold()
     # print("exendon done")
 
@@ -139,16 +139,16 @@ async def moveEndBy(angle: float, speed: float):
     endMotor.rotate_to(int((endMotor.current_angle() + angle / END_RATIO)), speed=(speed / END_RATIO)*SPEED_MODIFIER, timeout_ms=0)
     
     while not endMotor.is_done():
-        await asyncio.sleep(0.01)
+        await asyncio.sleep(0.01)  # @crane:a1bd14db24c73ca9beffdad1
     endMotor.hold()
 
 async def moveEndToRelative(angle: float, speed: float, shortest_path: bool = True):
     global END_RATIO
     relative_now_angle = (endMotor.current_angle()*END_RATIO) % 360
     if shortest_path:
-        await moveEndToRaw(endMotor.current_angle()*END_RATIO + angle - relative_now_angle, speed=speed, acceleration=1000)
+        await moveEndToRaw(endMotor.current_angle()*END_RATIO + angle - relative_now_angle, speed=speed, acceleration=1000)  # @crane:dc1d2087c69147484c0357d9
     else:
-        await moveEndToRaw(angle, speed=speed, acceleration=1000)
+        await moveEndToRaw(angle, speed=speed, acceleration=1000)  # @crane:e45f0e2ab11c9a7581eb57b0
 
 async def rotateRoundOffPivotByAngle(
         angle: float, 
@@ -159,7 +159,7 @@ async def rotateRoundOffPivotByAngle(
     start_end_rel: float = endMotor.current_angle() * END_RATIO
     start_end_abs: float = start_end_rel + start_yaw
 
-    await rotateRoundOffPivot(start_end_abs + angle, radius, angular_speed_deg)
+    await rotateRoundOffPivot(start_end_abs + angle, radius, angular_speed_deg)  # @crane:04034039c30dd9a51511eadd
 
 async def rotateRoundOffPivot(
         target_end_angle: float, 
@@ -200,7 +200,7 @@ async def rotateRoundOffPivot(
         extendonMotor.run_at_speed(v_of_extendon * EXTENDON_CONVERSION*SPEED_MODIFIER)
         endMotor.run_at_speed((angular_speed_deg / END_RATIO)*SPEED_MODIFIER)
 
-        await asyncio.sleep(0.01)
+        await asyncio.sleep(0.01)  # @crane:d6601668550e2c87986528f1
     
     yawMotor.hold()
     extendonMotor.hold()
@@ -293,20 +293,20 @@ async def initEndMotor():
         endMotor.rotate_to((absolute_knob - knob.turned_to)*(-4), 250, timeout_ms = 0)
         # while not endMotor.is_done():
         #     await asyncio.sleep(0.01)
-        await asyncio.sleep(0.01)
+        await asyncio.sleep(0.01)  # @crane:5704601256d024ff970bce1f
 
-    await asyncio.sleep(0.1)
+    await asyncio.sleep(0.1)  # @crane:83387d706c343a86c2dc7ccb
     endMotor.reset_angle()
     endMotor.hold()
     print("Init end motor OK")
-    await brick.waitForPress()
+    await brick.waitForPress()  # @crane:f6da77d730465f57022fd4e2
     # await moveEndTo(-10, 90)
 
 async def initExtendonMotor(
     speed=0.23
 ):
     global extendonMotor
-    await asyncio.sleep(0.1)
+    await asyncio.sleep(0.1)  # @crane:ac76da12e825445c3a5de3fb
     start_ms = time.ticks_ms()
 
     if not extendonResetButton.is_pressed():
@@ -315,18 +315,18 @@ async def initExtendonMotor(
     while not extendonResetButton.is_pressed():
         if not extendonMotor.is_ready() or not extendonResetButton.is_ready():
             raise RuntimeError("Homing motor or switch became unavailable")
-        await asyncio.sleep(0.01)
+        await asyncio.sleep(0.01)  # @crane:306fefb9a18db5446b8c3aaf
 
     extendonMotor.hold()
-    await asyncio.sleep(0.1)
+    await asyncio.sleep(0.1)  # @crane:fc6e5fc8a24cce01f2e6d3b9
     extendonMotor.reset_angle()
 
     target_angle = 0.4
-    await moveExtendonTo(target_angle, speed=speed, acceleration=600.0)
+    await moveExtendonTo(target_angle, speed=speed, acceleration=600.0)  # @crane:0d32209ca0cf6af29b70fa09
 
 async def initYawMotor():
     global yawMotor
-    await asyncio.sleep(0.1)
+    await asyncio.sleep(0.1)  # @crane:ee5c4f5ab049f2abaae412ca
     yawMotor.reset_angle()
     yawMotor.hold()
     
@@ -337,8 +337,8 @@ def _check_timeout(start_ms, timeout, message):
 async def _wait_ready(devices, timeout):
     start_ms = time.ticks_ms()
     while not all(device.is_ready() for device in devices):
-        _check_timeout(start_ms, timeout, "Motor or sensor readiness timed out")
-        await asyncio.sleep(0.01)
+        _check_timeout(start_ms, timeout, "Motor or sensor readiness timed out")  # @crane:2b9fde9360fe577aea3d6975
+        await asyncio.sleep(0.01)  # @crane:dafaee06a67ab42728bcbdb9
 
 async def init(
     yaw_motor: motors.MotorPort,
@@ -353,11 +353,11 @@ async def init(
     extendonResetButton = sensors.EV3.TouchSensorEV3(extendon_reset_button)
 
     # print("waiting for motor init")
-    await _wait_ready((yawMotor, extendonMotor, endMotor), 10)
+    await _wait_ready((yawMotor, extendonMotor, endMotor), 10)  # @crane:c2c5905e09ab5527a447a456
     # print("motors available")
 
-    await initYawMotor()
+    await initYawMotor()  # @crane:79a98a74c163f1db483e8c8a
     # print("yaw ok")
-    await initEndMotor()
+    await initEndMotor()  # @crane:b6c0721b442b8d31b7c4cbb0
     # print("end ok")
-    await initExtendonMotor()
+    await initExtendonMotor()  # @crane:e241f5e926dcce06508e402f
