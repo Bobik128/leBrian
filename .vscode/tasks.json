@@ -4,9 +4,8 @@
     {
       "label": "Upload to SD card",
       "type": "process",
-      "command": "flatpak-spawn",
+      "command": "bash",
       "args": [
-        "bash",
         "upload_to_sd_wifi.sh"
       ],
       "options": {

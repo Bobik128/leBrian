@@ -50,8 +50,8 @@ async def moveYawTo(target_angle_deg: float, speed: float = 100.0, acceleration:
         )
 
         speed_out = _clamp(output, -speed, speed)
-        print(current_angle)
-        print(target_angle_deg)
+        # # print(current_angle)
+        # # print(target_angle_deg)
         yawMotor.run_at_speed(int(speed_out / YAW_RATIO)*SPEED_MODIFIER)
         await asyncio.sleep(0.01)
 
@@ -70,8 +70,8 @@ async def moveYawTo(target_angle_deg: float, speed: float = 100.0, acceleration:
             )
     
             speed_out = _clamp(output, -speed, speed)
-            print(current_angle)
-            print(target_angle_deg)
+            # print(current_angle)
+            # print(target_angle_deg)
             yawMotor.run_at_speed(int(speed_out / YAW_RATIO))
             await asyncio.sleep(0.01)
 
@@ -99,13 +99,13 @@ async def moveExtendonTo(target: float, speed: float = 0.3, acceleration: float 
     target = _clamp(target, EXTENDON_MIN, EXTENDON_MAX)
     target_angle = -int((EXTENDON_MAX - target) * EXTENDON_CONVERSION)
     # extendonMotor.set_acceleration_limit(int(acceleration))
-    print("started noneblocking")
+    # print("started noneblocking")
     extendonMotor.rotate_to(target_angle, int(speed * EXTENDON_CONVERSION*SPEED_MODIFIER), timeout_ms=0)
 
     while not extendonMotor.is_done():
         await asyncio.sleep(0.01)
     extendonMotor.hold()
-    print("exendon done")
+    # print("exendon done")
 
 async def moveExtendonAndEnd(
         extendon_target: float, 
@@ -352,12 +352,12 @@ async def init(
     endMotor = motors.EV3MediumMotor(end_motor)
     extendonResetButton = sensors.EV3.TouchSensorEV3(extendon_reset_button)
 
-    print("waiting for motor init")
+    # print("waiting for motor init")
     await _wait_ready((yawMotor, extendonMotor, endMotor), 10)
-    print("motors available")
+    # print("motors available")
 
     await initYawMotor()
-    print("yaw ok")
+    # print("yaw ok")
     await initEndMotor()
-    print("end ok")
+    # print("end ok")
     await initExtendonMotor()
